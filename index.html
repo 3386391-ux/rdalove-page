@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b10">
 <title>我们的结婚纪念日</title>
-<link rel="preload" href="background.jpg" as="image">
+<link rel="preload" href="background-mobile.webp" as="image" media="(max-aspect-ratio:3/4)">
+<link rel="preload" href="background.webp" as="image" media="(min-aspect-ratio:3/4)">
 <style>
 :root{
     --gold:#c9a86a;
@@ -26,14 +27,14 @@ body{
 /* 背景：缓慢推近 + 暗角 */
 .bg-blur{
     position:fixed;inset:-6%;
-    background:url("background.jpg") center center/cover no-repeat;
+    background:url("background-mobile.webp") center center/cover no-repeat;
     filter:blur(34px) brightness(.5) saturate(1.1);
     transform:scale(1.15);
     display:none;
 }
 .bg{
     position:fixed;inset:-4%;
-    background:url("background.jpg") center center/cover no-repeat;
+    background:url("background.webp") center center/cover no-repeat;
     animation:kenburns 40s ease-in-out infinite alternate;
     will-change:transform;
 }
@@ -151,6 +152,7 @@ audio{display:none}
 @media (max-aspect-ratio:3/4){
     .bg-blur{display:block}
     .bg{
+        background-image:url("background-mobile.webp");
         inset:auto;top:0;left:0;right:0;height:56dvh;
         background-position:center 32%;
         animation:none;
