@@ -24,6 +24,13 @@ body{
     -webkit-font-smoothing:antialiased;
 }
 /* 背景：缓慢推近 + 暗角 */
+.bg-blur{
+    position:fixed;inset:-6%;
+    background:url("background.jpg") center center/cover no-repeat;
+    filter:blur(34px) brightness(.5) saturate(1.1);
+    transform:scale(1.15);
+    display:none;
+}
 .bg{
     position:fixed;inset:-4%;
     background:url("background.jpg") center center/cover no-repeat;
@@ -139,6 +146,27 @@ audio{display:none}
     .card{padding:20px 22px 18px;margin-top:26px}
     .music-control{margin-top:24px}
 }
+/* 手机竖屏：照片是横图，全屏铺满会把两个人裁掉。
+   改成上方完整呈现照片、下方文字落在模糊底图上，照片底部渐隐过渡。 */
+@media (max-aspect-ratio:3/4){
+    .bg-blur{display:block}
+    .bg{
+        inset:auto;top:0;left:0;right:0;height:56dvh;
+        background-position:center 32%;
+        animation:none;
+        -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);
+        mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);
+    }
+    .veil{
+        background:linear-gradient(to bottom,rgba(5,5,9,.28),transparent 30%,rgba(5,5,9,.35) 62%,rgba(5,5,9,.72));
+    }
+    .content{justify-content:flex-end;padding-bottom:max(30px,env(safe-area-inset-bottom))}
+    .eyebrow,.rule{display:none}
+    h1{font-size:1.25rem}
+    .days{font-size:clamp(3.4rem,17vw,4.6rem)}
+    .card{margin-top:20px;width:100%}
+    .music-control{margin-top:18px}
+}
 @media (prefers-reduced-motion:reduce){
     .bg{animation:none}
     *{animation-duration:.01s !important}
@@ -146,6 +174,7 @@ audio{display:none}
 </style>
 </head>
 <body>
+<div class="bg-blur"></div>
 <div class="bg"></div>
 <div class="veil"></div>
 <canvas class="particles"></canvas>
